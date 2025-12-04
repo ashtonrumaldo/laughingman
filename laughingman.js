@@ -1,5 +1,5 @@
-const SQUARE_COUNT = 3;
-const SPEED = 5;
+const SQUARE_COUNT = 30;
+const SPEED = 10;
 const TIMER_SPEED = 100;
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -9,8 +9,14 @@ document.addEventListener('DOMContentLoaded', function () {
         alert("OMG YOU CAUGHT ME!");
     });
 
+    //change square color to random color on hover
+    squareElement.addEventListener('mouseover', () => {
+        squareElement.style.backgroundColor = getRandomColor();
+    });
+
     let box = document.querySelector("#box");
-    for(let i =0;i<SQUARE_COUNT;i++){
+
+    for (let i = 0; i < SQUARE_COUNT; i++) {
         //create the square
         let square = document.createElement('img');
         square.src = 'laughing_man.jpg';
@@ -20,10 +26,33 @@ document.addEventListener('DOMContentLoaded', function () {
         //add it to the screen
     }
     let allSquares = box.children;
-    Array.from(children);
-    let squareArray = Array.from(children);
-    squareArray.forEach(function(element,index){
-        var dx = SPEED * (Math.random()*2-1);
-        var dy = SPEED * (Math.random()*2-1);
+    let squareArray = Array.from(allSquares);
+    squareArray.forEach(function (element, index) {
+        var dx = SPEED * (Math.random() * 2 - 1);
+        var dy = SPEED * (Math.random() * 2 - 1);
+        setInterval(() => {
+            let currentLeft = parseFloat(element.style.left) || 225;
+            let currentTop = parseFloat(element.style.top) || 175;
+            if (currentLeft >= 450 || currentLeft <= 0) {
+                dx *= -1;
+                element.style.borderColor = getRandomColor();
+            }
+            if (currentTop >= 350 || currentTop <= 0) {
+                dy *= -1;
+                element.style.borderColor = getRandomColor();
+            }
+            element.style.left = (currentLeft + dx) + "px";
+            element.style.top = (currentTop + dy) + "px";
+        }, TIMER_SPEED);
     });
 });
+
+function getRandomColor() {
+    let r = parseInt(Math.random() * 256);
+    let g = parseInt(Math.random() * 256);
+    let b = parseInt(Math.random() * 256);
+    let color = `rgb(${r},${g},${b})`;
+    return color;
+}
+
+//TODO: Make it so when you mouse over the image change to a different picture
