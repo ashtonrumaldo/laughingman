@@ -22,6 +22,15 @@ document.addEventListener('DOMContentLoaded', function () {
         square.src = 'laughing_man.jpg';
         square.alt = 'Catch the laughing man!';
         square.className = 'square';
+
+        //change image on mouse hover, revert if mouse goes out
+        square.addEventListener('mouseover', () => {
+            square.src = 'orochimaru_50x50.jpg';
+        });
+        square.addEventListener('mouseout', () => {
+            square.src = 'laughing_man.jpg';
+        });
+
         box.appendChild(square);
         //add it to the screen
     }
@@ -55,4 +64,4 @@ function getRandomColor() {
     return color;
 }
 
-//TODO: Make it so when you mouse over the image change to a different picture
+//TODO: now completed with orochimaru img (hover over img, changes picture)
